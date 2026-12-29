@@ -15,7 +15,7 @@ Next.js (App Router), React, TypeScript, Tailwind CSS integration, Supabase host
 ## Live site
 https://secureops-organization.vercel.app/
 
-Portals: /#admin, /#employee, /#soc, /#api
+Portals: /#admin, /#employee, /#soc, /#api. Slack incident links use `/#incident=INC-XXXXXXXX-XXX`; authentication and existing access controls remain required.
 
 ## Implemented
 - Landing page, administrator and employee portal, dark/light theme, responsive layout
@@ -27,7 +27,7 @@ Portals: /#admin, /#employee, /#soc, /#api
 - PostgreSQL RLS, hashed sandbox passwords and API keys, HTTP-only cookies, owner-only admin, rate limit for synthetic employee login and writes
 
 ## Testing
-`npm test`: 11 isolated model tests covering profiles, correlation, approvals, password/session invalidation, duplicate prevention, authorization and reserved indicators. `npm run typecheck` and `npm run build` passed. Hosted end-to-end testing requires the database and owner login to be configured.
+`npm test`: 12 isolated model and incident-link tests covering profiles, correlation, approvals, password/session invalidation, duplicate prevention, authorization and reserved indicators. `npm run typecheck` and `npm run build` passed. Hosted database health and owner login verified; automated Tines incident retrieval and AI summaries confirmed with synthetic incidents.
 
 ## Intentionally disconnected / outstanding
-Tines and Make.com stories and outbound webhook delivery are not connected, as the owner wants to build their own workflows. Delivery outbox, retry/DLQ, scheduled generation, full OpenAPI, complete enterprise RBAC roles and relational normalization are not implemented in this release. No real-world remediation is possible. Never expose this as a real enterprise identity service.
+Tines incident polling, deduplication, severity routing and AI summary are being assembled by the owner; Slack delivery and Make.com remain unverified. Outbound webhooks remain disconnected. Delivery outbox, retry/DLQ, scheduled generation, full OpenAPI, complete enterprise RBAC roles and relational normalization are not implemented in this release. No real-world remediation is possible. Never expose this as a real enterprise identity service.
